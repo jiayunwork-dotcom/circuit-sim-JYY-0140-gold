@@ -1,0 +1,8 @@
+{
+  "ground": "0",
+  "elements": [
+    {"name": "V1", "kind": "V", "a": "n1", "b": "0", "value": 5},
+    {"name": "R1", "kind": "R", "a": "n1", "b": "n2", "value": 1000},
+    {"name": "C1", "kind": "C", "a": "n2", "b": "0", "value": 0.0001, "ic": 0}
+  ]
+}

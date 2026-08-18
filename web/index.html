@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>circuit-sim · MNA 电路求解</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>circuit-sim</h1>
+  <p>修正节点法直流工作点与瞬态仿真</p>
+</header>
+<main>
+  <section class="panel">
+    <div class="row">
+      <label>示例网表</label>
+      <select id="example">
+        <option value="dc_divider.json">dc_divider.json · 串联分压</option>
+        <option value="rc.json">rc.json · RC 充电</option>
+        <option value="diode.json">diode.json · 二极管钳位</option>
+      </select>
+      <button id="load">加载示例</button>
+    </div>
+    <div class="row">
+      <label>网表（JSON 或一行一个元件）</label>
+      <textarea id="netlist" rows="9" spellcheck="false"></textarea>
+    </div>
+    <div class="row">
+      <label>模式</label>
+      <select id="mode">
+        <option value="dc">直流工作点</option>
+        <option value="tran">瞬态</option>
+      </select>
+      <label class="inline">dt</label>
+      <input id="dt" type="number" value="0.001" step="any">
+      <label class="inline">tstop</label>
+      <input id="tstop" type="number" value="1.5" step="any">
+      <button id="solve" class="primary">计算</button>
+    </div>
+    <div id="error" class="error hidden"></div>
+  </section>
+
+  <section class="panel">
+    <h2 id="result-title">结果</h2>
+    <div id="result"></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
