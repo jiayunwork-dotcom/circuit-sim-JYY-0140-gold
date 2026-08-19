@@ -9,5 +9,8 @@ func Prepare(nl *Netlist) (*Indexed, error) {
 	if err := CheckConnected(idx); err != nil {
 		return nil, err
 	}
+	if err := CheckVoltageLoops(idx); err != nil {
+		return nil, err
+	}
 	return idx, nil
 }
